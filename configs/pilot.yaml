@@ -1,0 +1,22 @@
+# 分钟级别数据行情源, 锁定 HuggingFace 数据集的固定 commit
+provider: OpenFinMind/stock_dataset
+revision: 51f2e1ea9c53fa9a8c47412724ff18559440521d
+
+# 成分快照日期, 对齐论文 2022.11 hs300 名单
+snapshot: '2022-11-30'
+
+# 样本年份, 对齐论文 2012-2021 年
+years: [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021]
+
+# 暂留随机种子
+# seed: 0
+
+# 测试标的, 4 个行业 × 每行业 3 只蓝筹（共 12 只）
+industries:
+  bank:       [sh600000, sh600036, sz000001]  # 浦发、招行、平安银行
+  insurance:  [sh601318, sh601601, sh601628]  # 平安、太保、中国人寿
+  liquor:     [sh600519, sz000858, sz000568]  # 茅台、五粮液、泸州老窖
+  appliances: [sz000651, sh600690, sz000333]  # 格力、海尔、美的
+
+# Qlib 社区日线复权包：锁定发布日期
+qlib_release: https://github.com/chenditc/investment_data/releases/download/2026-11-24/qlib_bin.tar.gz
